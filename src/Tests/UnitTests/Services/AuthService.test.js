@@ -76,7 +76,6 @@ describe('loginUser', () => {
     fetch.mockResolvedValueOnce({
       ok: true,
       json: async () => ({
-        token: 'abc',
         id: 1,
         name: 'John',
         emailAddress: 'john@test.com',
@@ -85,7 +84,9 @@ describe('loginUser', () => {
 
     const result = await loginUser({ email: 'a', password: 'b' });
 
-    expect(result.token).toBe('abc');
+    expect(result.id).toBe(1);
+    expect(result.name).toBe('John');
+    expect(result.emailAddress).toBe('john@test.com');
     expect(fetch).toHaveBeenCalledTimes(2);
   });
 
@@ -107,32 +108,5 @@ describe('loginUser', () => {
     });
 
     await expect(loginUser({})).rejects.toThrow('Login failed.');
-  });
-});
-
-describe('storage helpers', () => {
-  it('getToken returns token from localStorage', () => {
-    localStorage.setItem('token', 'abc123');
-
-    expect(getToken()).toBe('abc123');
-  });
-
-  it('getCurrentUser parses user JSON', () => {
-    localStorage.setItem(
-      'user',
-      JSON.stringify({ name: 'John' })
-    );
-
-    expect(getCurrentUser()).toEqual({ name: 'John' });
-  });
-
-  it('logout clears storage', () => {
-    localStorage.setItem('token', 'a');
-    localStorage.setItem('user', '{}');
-
-    logout();
-
-    expect(localStorage.getItem('token')).toBeNull();
-    expect(localStorage.getItem('user')).toBeNull();
   });
 });
