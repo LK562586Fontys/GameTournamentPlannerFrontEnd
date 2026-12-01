@@ -72,7 +72,7 @@ function Account() {
     }
 
     try {
-      await updateProfile(user.id, formData);
+      await updateProfile(formData);
       setMessage('Profile updated successfully.');
     }
     catch (error) {
@@ -84,7 +84,7 @@ function Account() {
     e.preventDefault();
 
     try {
-      await updateEmailAddress(user.id, { emailAddress });
+      await updateEmailAddress({ emailAddress });
       setMessage('Email updated successfully.');
     }
     catch (error) {
@@ -102,7 +102,6 @@ function Account() {
 
     try {
       await updatePassword(
-        user.id,
         {
           currentPassword,
           newPassword
