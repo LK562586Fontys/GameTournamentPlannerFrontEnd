@@ -4,7 +4,6 @@ import '../index.css';
 import {logout} from '../Services/AuthService';
 
 import {
-  getAccountById,
   updateProfile,
   updateEmailAddress,
   updatePassword,

@@ -1,29 +1,26 @@
 
 import { getToken } from './AuthService';
 
-const BASE_URL = 'http://localhost:8081/api/accounts';
-
-async function authenticatedRequest(endpoint, options = {}) {
-  const response = await fetch(`${BASE_URL}${endpoint}`, {
-    ...options,
-    headers: {
-      Authorization: `Bearer ${getToken()}`,
-      ...(options.body && {
-        'Content-Type': 'application/json'
-      }),
-      ...options.headers,
-    },
-  });
+export async function loginUser(data) {
+  const response = await fetch(
+    'http://localhost:8081/api/accounts/login',
+    {
+      method: 'POST',
+      credentials: 'include',
+      headers: {
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify(data),
+    }
+  );
 
   const result = await response.json();
 
   if (!response.ok) {
-    throw new Error(
-      result.message || 'Account request failed.'
-    );
+    throw new Error(result.message || 'Login failed.');
   }
 
-  return result;
+  return sanitizeUser(result);
 }
 
 export async function getMyAccount() {
